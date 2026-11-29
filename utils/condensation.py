@@ -6,7 +6,8 @@ import torch
 from torch.nn import functional as F
 from torch.utils.data import DataLoader, TensorDataset
 
-from kitanin.matching import match_loss
+from utils.matching import match_loss
+from utils.train import synchronize
 
 
 def matching_loss(model, images, labels, real_batches, match_fn=match_loss,
@@ -18,7 +19,7 @@ def matching_loss(model, images, labels, real_batches, match_fn=match_loss,
     mixed = images.new_zeros(())
     for c, real in enumerate(real_batches):
         syn = images[labels == c]
-        real_labels = torch.full((len(real),), c, device=images.device, dtype=torch.long)
+        real_labels = labels.new_full((len(real),), c)
         syn_labels = labels[labels == c]
         g_real = torch.autograd.grad(F.cross_entropy(model(real), real_labels), parameters)
         g_real = [g.detach() for g in g_real]
@@ -31,7 +32,7 @@ def matching_loss(model, images, labels, real_batches, match_fn=match_loss,
     if mixed_fn is not None and mixed_weight != 0:
         real_mix = torch.cat(real_batches)
         real_labels = torch.cat([
-            torch.full((len(x),), c, device=images.device, dtype=torch.long)
+            labels.new_full((len(x),), c)
             for c, x in enumerate(real_batches)
         ])
         mixed = mixed_fn(model, real_mix, real_labels, images, labels, match_fn)
@@ -72,8 +73,7 @@ def condense(train, info, config, seed=42, init_fn=None, match_fn=None,
     optimizer_img = torch.optim.SGD([images], lr=config.get('lr_img', 0.1), momentum=0.5)
     history = []
     for iteration in range(config.get('k', 1000)):
-        if device.type == 'cuda':
-            torch.cuda.synchronize(device)
+        synchronize(device)
         start = time.perf_counter()
         model = config['model_fn'](info, seed + iteration, device)
         model.train()
@@ -90,15 +90,11 @@ def condense(train, info, config, seed=42, init_fn=None, match_fn=None,
             )
             optimizer_img.zero_grad()
             images.grad, = torch.autograd.grad(loss, images)
-            before = images.detach().clone()
-            values['image_grad_norm'] = images.grad.norm().item()
             optimizer_img.step()
-            values['image_update_norm'] = (images.detach() - before).norm().item()
             if step < steps - 1:
                 train_network(model, images, labels, optimizer_net, inner_epochs,
                               config.get('batch_train', 256))
-            if device.type == 'cuda':
-                torch.cuda.synchronize(device)
+            synchronize(device)
             history.append({'iteration': iteration, 'step': step, **values,
                             'seconds': time.perf_counter() - start})
     return images.detach().cpu(), labels.detach().cpu(), history

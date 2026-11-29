@@ -1,4 +1,3 @@
-import csv
 import json
 import time
 from datetime import datetime, timezone
@@ -7,15 +6,10 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from kitanin.baselines import evaluate_model, extract_features, herding_indices
-from kitanin.baselines import kcenter_indices, load_data, random_indices, train_model
-
-
-def save_csv(path, rows):
-    with path.open('w', newline='') as file:
-        writer = csv.DictWriter(file, fieldnames=list(rows[0]))
-        writer.writeheader()
-        writer.writerows(rows)
+from kitanin.baselines import herding_indices, kcenter_indices, random_indices
+from utils.datasets import load_data
+from utils.results import save_csv
+from utils.train import evaluate_model, extract_features, train_model
 
 
 def run_baselines(name='FashionMNIST', ipc=10, epochs=10, full_epochs=2,
@@ -45,9 +39,11 @@ def run_baselines(name='FashionMNIST', ipc=10, epochs=10, full_epochs=2,
     torch.save({'features': features, 'labels': train_labels, 'train_indices': torch.from_numpy(train_indices)}, path / 'features.pt')
     preparation = {'extractor_train_seconds': train_seconds, 'feature_seconds': feature_seconds}
     (path / 'preparation.json').write_text(json.dumps(preparation, indent=2))
-    all_metrics = []
-    selections = [('full', None)] + [(method, seed) for method in ['random', 'herding', 'kcenter']
-                                    for seed in (seeds if method != 'herding' else seeds[:1])]
+    selections = [('full', None)]
+    for seed in seeds:
+        selections.append(('random', seed))
+        selections.append(('kcenter', seed))
+    selections.append(('herding', seeds[0]))
     for method, seed in selections:
         start = time.perf_counter()
         if method == 'full':
@@ -89,10 +85,8 @@ def run_baselines(name='FashionMNIST', ipc=10, epochs=10, full_epochs=2,
                    'prep_seconds': record['prep_seconds'], 'synth_seconds': selection_seconds,
                    'train_seconds': seconds, 'device': device}
             metrics.append(row)
-            all_metrics.append(row)
             confusions.append(scores['confusion'])
             save_csv(run_path / 'metrics.csv', metrics)
-            save_csv(path / 'metrics.csv', all_metrics)
             np.save(run_path / 'confusion.npy', np.stack(confusions))
             print(method, seed, eval_seed, scores['accuracy'])
     return path
