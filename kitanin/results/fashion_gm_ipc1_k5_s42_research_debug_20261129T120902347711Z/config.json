@@ -1,0 +1,68 @@
+{
+  "ipc": 1,
+  "k": 5,
+  "steps": 1,
+  "inner_epochs": 1,
+  "batch_real": 16,
+  "batch_train": 256,
+  "lr_img": 0.1,
+  "lr_net": 0.01,
+  "device": "cpu",
+  "run_id": "fashion_gm_ipc1_k5_s42_research_debug_20261129T120902347711Z",
+  "method": "gm",
+  "dataset": "FashionMNIST",
+  "protocol": "research",
+  "mode": "debug",
+  "seed_data": 42,
+  "split_seed": 42,
+  "seed_eval": [
+    100
+  ],
+  "info": {
+    "channels": 1,
+    "image_size": [
+      28,
+      28
+    ],
+    "num_classes": 10,
+    "mean": [
+      0.2861
+    ],
+    "std": [
+      0.353
+    ]
+  },
+  "model": "ConvNet",
+  "model_fn": "kitanin.debug_gm.get_debug_model",
+  "eval": {
+    "epochs": 3,
+    "lr": 0.01,
+    "momentum": 0.9,
+    "weight_decay": 0.0005,
+    "batch_size": 256,
+    "augmentation": false
+  },
+  "train_size": 54000,
+  "val_size": 6000,
+  "test_used": false,
+  "prep_seconds": 34.18250335800076,
+  "synth_seconds": 7.790162593999412,
+  "versions": {
+    "python": "3.13.7",
+    "torch": "2.8.0+cu128",
+    "torchvision": "0.23.0+cu128",
+    "numpy": "2.1.3",
+    "sklearn": "1.6.1",
+    "matplotlib": "3.11.0"
+  },
+  "cuda_available": false,
+  "torch_cuda": "12.8",
+  "threads": 4,
+  "platform": "Linux-5.15.0-173-generic-x86_64-with-glibc2.35",
+  "reference_sha": "53f63a672eab9ade02aabe6432706ef56f317d64",
+  "source_sha256": {
+    "utils/matching.py": "d8b4ff7f30df9f62f77ab66c3810c45fc947a9ddfb71a52b4a3defe5ea030fb1",
+    "utils/condensation.py": "704c3d88fdfcaaea49419a1aa4b8d9ce26cffa6eca35d2757751d85defb5ae79",
+    "kitanin/debug_gm.py": "891313483729c234b85b0441230594f5ded455167ed7af100c78d72f0a1bacc2"
+  }
+}
