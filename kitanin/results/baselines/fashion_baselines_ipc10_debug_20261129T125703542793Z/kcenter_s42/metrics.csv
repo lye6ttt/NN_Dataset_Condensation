@@ -1,0 +1,2 @@
+run_id,method,dataset,protocol,ipc,k,seed_data,seed_eval,model,split,accuracy,macro_f1,prep_seconds,synth_seconds,train_seconds,device
+fashion_baselines_ipc10_debug_20261129T125703542793Z_kcenter_s42,kcenter,FashionMNIST,research,10,0,42,100,ConvNet,val,0.39,0.2966973482806289,374.5801804820003,1.953349323997827,3.1562618919997476,cpu

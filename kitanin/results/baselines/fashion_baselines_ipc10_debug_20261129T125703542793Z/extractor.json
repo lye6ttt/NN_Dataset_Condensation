@@ -1,0 +1,23 @@
+{
+  "extractor_train_seconds": 314.2150850830003,
+  "seed": 100,
+  "info": {
+    "channels": 1,
+    "image_size": [
+      28,
+      28
+    ],
+    "num_classes": 10,
+    "mean": [
+      0.2861
+    ],
+    "std": [
+      0.353
+    ],
+    "dataset": "FashionMNIST",
+    "split_seed": 42,
+    "protocol": "research"
+  },
+  "epochs": 2,
+  "features": "flattened last convolution, 2048 dimensions"
+}

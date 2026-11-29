@@ -1,0 +1,10 @@
+{
+  "extractor_train_seconds": 314.2150850830003,
+  "feature_seconds": 60.36509539899998,
+  "feature_shape": [
+    54000,
+    2048
+  ],
+  "extractor_seed": 100,
+  "feature_split": "train"
+}
