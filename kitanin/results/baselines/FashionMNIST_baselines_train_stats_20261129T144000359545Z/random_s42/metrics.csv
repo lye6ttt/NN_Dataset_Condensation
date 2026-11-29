@@ -1,0 +1,2 @@
+run_id,method,dataset,protocol,ipc,k,seed_data,seed_eval,model,split,accuracy,macro_f1,prep_seconds,synth_seconds,train_seconds,device
+FashionMNIST_baselines_train_stats_20261129T144000359545Z_random_s42,random,FashionMNIST,research,50,0,42,100,ConvNet,val,0.7453333333333333,0.7442531904447338,0,0.0030780119996052235,15.596887636998872,cpu

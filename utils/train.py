@@ -6,7 +6,7 @@ from torch import nn
 from sklearn.metrics import accuracy_score, confusion_matrix, f1_score
 from torch.utils.data import DataLoader, TensorDataset
 
-from utils.models import ConvNet
+from utils.models import get_model
 
 
 def synchronize(device):
@@ -14,9 +14,9 @@ def synchronize(device):
         torch.cuda.synchronize(device)
 
 
-def train_model(images, labels, seed, epochs, device, batch_size=256):
-    torch.manual_seed(seed)
-    model = ConvNet(images.shape[1:], int(labels.max()) + 1).to(device)
+def train_model(images, labels, seed, epochs, device, batch_size=256, model_name='ConvNet'):
+    info = {'channels': images.shape[1], 'image_size': images.shape[2:], 'num_classes': int(labels.max()) + 1}
+    model = get_model(info, seed, device, model_name)
     optimizer = torch.optim.SGD(model.parameters(), lr=0.01, momentum=0.9, weight_decay=0.0005)
     loader = DataLoader(TensorDataset(images, labels), batch_size=batch_size, shuffle=True)
     history = []

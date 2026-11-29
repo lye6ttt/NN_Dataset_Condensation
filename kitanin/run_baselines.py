@@ -13,7 +13,7 @@ from utils.train import evaluate_model, extract_features, train_model
 
 
 def run_baselines(name='FashionMNIST', ipc=10, epochs=10, full_epochs=2,
-                  seeds=(42,), eval_seeds=(100,), device='cpu'):
+                  seeds=(42,), eval_seeds=(100,), device='cpu', methods=('full', 'random', 'herding', 'kcenter')):
     torch.set_num_threads(4)
     root = Path(__file__).resolve().parent
     images, labels, train_indices, val_indices, info = load_data(root / 'data', name)
@@ -31,19 +31,27 @@ def run_baselines(name='FashionMNIST', ipc=10, epochs=10, full_epochs=2,
               'weight_decay': 0.0005, 'batch_size': 256, 'augmentation': False}
     (path / 'config.json').write_text(json.dumps(config, indent=2))
     np.savez(path / 'split.npz', train=train_indices, val=val_indices)
-    model, history, train_seconds = train_model(train_images, train_labels, eval_seeds[0], full_epochs, device)
-    torch.save(model.cpu().state_dict(), path / 'extractor.pt')
-    model.to(device)
-    save_csv(path / 'extractor_history.csv', history)
-    features, feature_seconds = extract_features(model, train_images, device)
-    torch.save({'features': features, 'labels': train_labels, 'train_indices': torch.from_numpy(train_indices)}, path / 'features.pt')
+    train_seconds, feature_seconds = 0, 0
+    needs_features = 'herding' in methods or 'kcenter' in methods
+    if 'full' in methods or needs_features:
+        model, history, train_seconds = train_model(train_images, train_labels, eval_seeds[0], full_epochs, device)
+        torch.save(model.cpu().state_dict(), path / 'extractor.pt')
+        model.to(device)
+        save_csv(path / 'extractor_history.csv', history)
+    if needs_features:
+        features, feature_seconds = extract_features(model, train_images, device)
+        torch.save({'features': features, 'labels': train_labels, 'train_indices': torch.from_numpy(train_indices)}, path / 'features.pt')
     preparation = {'extractor_train_seconds': train_seconds, 'feature_seconds': feature_seconds}
     (path / 'preparation.json').write_text(json.dumps(preparation, indent=2))
-    selections = [('full', None)]
+    selections = []
+    if 'full' in methods:
+        selections.append(('full', None))
     for seed in seeds:
-        selections.append(('random', seed))
-        selections.append(('kcenter', seed))
-    selections.append(('herding', seeds[0]))
+        for method in ['random', 'kcenter']:
+            if method in methods:
+                selections.append((method, seed))
+    if 'herding' in methods:
+        selections.append(('herding', seeds[0]))
     for method, seed in selections:
         start = time.perf_counter()
         if method == 'full':
@@ -62,7 +70,9 @@ def run_baselines(name='FashionMNIST', ipc=10, epochs=10, full_epochs=2,
                   'ipc': None if method == 'full' else ipc, 'k': 0,
                   'eval_epochs': full_epochs if method == 'full' else epochs,
                   'prep_seconds': train_seconds + feature_seconds if method in ['herding', 'kcenter'] else 0,
-                  'synth_seconds': selection_seconds, 'extractor': '../extractor.pt', 'features': '../features.pt'}
+                  'synth_seconds': selection_seconds}
+        if needs_features:
+            record.update(extractor='../extractor.pt', features='../features.pt')
         (run_path / 'config.json').write_text(json.dumps(record, indent=2))
         selected = {'indices': indices, 'source_indices': torch.from_numpy(train_indices)[indices]}
         if method != 'full':
