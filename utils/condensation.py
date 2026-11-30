@@ -1,5 +1,6 @@
 import random
 import time
+from pathlib import Path
 
 import numpy as np
 import torch
@@ -72,7 +73,23 @@ def condense(train, info, config, seed=42, init_fn=None, match_fn=None,
     labels = torch.arange(info['num_classes'], device=device).repeat_interleave(ipc)
     optimizer_img = torch.optim.SGD([images], lr=config.get('lr_img', 0.1), momentum=0.5)
     history = []
-    for iteration in range(config.get('k', 1000)):
+    start_iteration = 0
+    checkpoint = config.get('checkpoint_path')
+    if checkpoint is not None:
+        checkpoint = Path(checkpoint)
+        if checkpoint.exists():
+            state = torch.load(checkpoint, map_location='cpu', weights_only=False)
+            images.detach().copy_(state['images'].to(device))
+            optimizer_img.load_state_dict(state['optimizer'])
+            history = state['history']
+            start_iteration = state['iteration']
+            torch.set_rng_state(state['torch'])
+            np.random.set_state(state['numpy'])
+            random.setstate(state['random'])
+            if device.type == 'cuda':
+                torch.cuda.set_rng_state_all(state['cuda'])
+    iterations = config.get('k', 1000)
+    for iteration in range(start_iteration, iterations):
         synchronize(device)
         start = time.perf_counter()
         model = config['model_fn'](info, seed + iteration, device)
@@ -86,7 +103,7 @@ def condense(train, info, config, seed=42, init_fn=None, match_fn=None,
             loss, values = matching_loss(
                 model, images, labels, real_batches, match_fn or match_loss,
                 diversity_fn, mixed_fn, config.get('diversity_weight', 0),
-                config.get('mixed_weight', 0),
+                config.get('mixed_weight', 0)
             )
             optimizer_img.zero_grad()
             images.grad, = torch.autograd.grad(loss, images)
@@ -97,4 +114,13 @@ def condense(train, info, config, seed=42, init_fn=None, match_fn=None,
             synchronize(device)
             history.append({'iteration': iteration, 'step': step, **values,
                             'seconds': time.perf_counter() - start})
+        if checkpoint is not None and ((iteration + 1) % 10 == 0 or iteration + 1 == iterations):
+            state = {'images': images.detach().cpu(), 'optimizer': optimizer_img.state_dict(),
+                     'history': history, 'iteration': iteration + 1, 'torch': torch.get_rng_state(),
+                     'numpy': np.random.get_state(), 'random': random.getstate(),
+                     'cuda': torch.cuda.get_rng_state_all() if device.type == 'cuda' else []}
+            temporary = checkpoint.with_suffix('.tmp')
+            torch.save(state, temporary)
+            temporary.replace(checkpoint)
+            print('iteration', iteration + 1, '/', iterations, 'loss', values['gm_loss'], flush=True)
     return images.detach().cpu(), labels.detach().cpu(), history

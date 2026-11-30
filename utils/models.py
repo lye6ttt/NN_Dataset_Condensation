@@ -11,7 +11,7 @@ class ConvNet(nn.Module):
             padding = 3 if depth == 0 and channels == 1 else 1
             layers.extend([
                 nn.Conv2d(channels, 128, 3, padding=padding),
-                nn.GroupNorm(128, 128), nn.ReLU(), nn.AvgPool2d(2),
+                nn.GroupNorm(128, 128), nn.ReLU(), nn.AvgPool2d(2)
             ])
             channels = 128
         self.encoder = nn.Sequential(*layers)
@@ -45,7 +45,7 @@ class LeNet(nn.Module):
         super().__init__()
         layers = nn.Sequential(
             nn.Conv2d(image_shape[0], 6, 5, padding=2 if image_shape[0] == 1 else 0),
-            nn.ReLU(), nn.MaxPool2d(2), nn.Conv2d(6, 16, 5), nn.ReLU(), nn.MaxPool2d(2), nn.Flatten(),
+            nn.ReLU(), nn.MaxPool2d(2), nn.Conv2d(6, 16, 5), nn.ReLU(), nn.MaxPool2d(2), nn.Flatten()
         )
         size = layers(torch.zeros(1, *image_shape)).shape[1]
         self.encoder = nn.Sequential(layers, nn.Linear(size, 120), nn.ReLU(), nn.Linear(120, 84), nn.ReLU())

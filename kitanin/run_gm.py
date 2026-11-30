@@ -20,7 +20,8 @@ def initialize(train, info, ipc, seed):
 
 
 def run_gm(name='FashionMNIST', ipc=10, k=1000, epochs=300, seeds=(42, 43, 44),
-           eval_seeds=(100, 101, 102), device='cpu', batch_real=256, loops=None):
+           eval_seeds=(100, 101, 102), device='cpu', batch_real=256, loops=None,
+           run_stamp=None, checkpoint=False):
     torch.set_num_threads(4)
     root = Path(__file__).resolve().parent
     images, labels, train_indices, val_indices, info = load_data(root / 'data', name)
@@ -29,26 +30,31 @@ def run_gm(name='FashionMNIST', ipc=10, k=1000, epochs=300, seeds=(42, 43, 44),
     steps, inner_epochs = loops or {1: (1, 1), 10: (10, 50), 50: (50, 10)}[ipc]
     config = {'ipc': ipc, 'k': k, 'steps': steps, 'inner_epochs': inner_epochs,
               'batch_real': batch_real, 'device': device}
-    stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
+    stamp = run_stamp or datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
     paths = []
     for seed in seeds:
         run_id = f'{name}_gm_ipc{ipc}_k{k}_{stamp}_s{seed}'
         path = root / 'results/gm' / run_id
-        path.mkdir(parents=True)
+        path.mkdir(parents=True, exist_ok=True)
         initial = initialize(train, info, ipc, seed)
         record = {**config, 'run_id': run_id, 'method': 'gm', 'dataset': name, 'protocol': 'research',
                   'info': info, 'seed_data': seed, 'seed_eval': eval_seeds, 'eval_epochs': epochs,
                   'split_seed': 42, 'train_size': len(train_indices), 'val_size': len(val_indices),
                   'normalization': 'train statistics', 'lr_img': 0.1, 'momentum_img': 0.5,
                   'lr_net': 0.01, 'lr_eval': 0.01, 'momentum_eval': 0.9,
-                  'weight_decay': 0.0005, 'batch_train': 256, 'augmentation': False}
+                  'weight_decay': 0.0005, 'batch_train': 256, 'augmentation': False, 'checkpoint': checkpoint}
         (path / 'config.json').write_text(json.dumps(record, indent=2))
         np.savez(path / 'split.npz', train=train_indices, val=val_indices)
         synchronize(device)
         start = time.perf_counter()
-        images, labels, history = condense(train, info, {**config, 'model_fn': get_model}, seed, init_fn=initialize)
+        engine = {**config, 'model_fn': get_model}
+        if checkpoint:
+            engine['checkpoint_path'] = path / 'checkpoint.pt'
+        images, labels, history = condense(train, info, engine, seed, init_fn=initialize)
         synchronize(device)
         synth_seconds = time.perf_counter() - start
+        if checkpoint:
+            synth_seconds = sum(row['seconds'] for row in history if row['step'] == steps - 1)
         torch.save({'images': images, 'labels': labels}, path / 'synthetic.pt')
         torch.save({'images': initial, 'labels': labels}, path / 'initial.pt')
         save_csv(path / 'history.csv', history)
