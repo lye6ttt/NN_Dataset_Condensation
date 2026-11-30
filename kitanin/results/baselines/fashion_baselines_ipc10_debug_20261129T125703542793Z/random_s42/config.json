@@ -1,0 +1,84 @@
+{
+  "group_id": "fashion_baselines_ipc10_debug_20261129T125703542793Z",
+  "dataset": "FashionMNIST",
+  "protocol": "research",
+  "mode": "debug",
+  "ipc": 10,
+  "seed_data": 42,
+  "seed_eval": [
+    100
+  ],
+  "split_seed": 42,
+  "train_size": 54000,
+  "val_size": 6000,
+  "test_used": false,
+  "mean": [
+    0.2861
+  ],
+  "std": [
+    0.353
+  ],
+  "model": "ConvNet",
+  "channels": 128,
+  "depth": 3,
+  "normalization": "GroupNorm with 128 groups",
+  "augmentation": false,
+  "eval_epochs": 10,
+  "full_epochs": 2,
+  "batch_size": 256,
+  "lr": 0.01,
+  "momentum": 0.9,
+  "weight_decay": 0.0005,
+  "lr_drop": "factor 0.1 at epochs // 2",
+  "device": "cpu",
+  "threads": 4,
+  "feature_dtype": "float32",
+  "commit": "9f8705b3dfcb82dc1b0a58f45464b96347762e31",
+  "source_sha256": {
+    "baselines.py": "0574c1c491ee64c1fb5621d3d7f0f0b6b8606543ba066ac215a44e5bd9e9d8e8",
+    "run_baselines.py": "a7f27e23e0623d4ab7f6d4317df6b5b5f87cd7819a3a452763638f6ca1e9a362"
+  },
+  "versions": {
+    "python": "3.13.7",
+    "torch": "2.8.0+cu128",
+    "torchvision": "0.23.0+cu128",
+    "numpy": "2.1.3",
+    "sklearn": "1.6.1"
+  },
+  "reused_extractor": {
+    "sha256": "84eefeb724399ad2cb16cef51aacaa20fad0f8667a8c63a63fd372ce72b14023",
+    "metadata": {
+      "extractor_train_seconds": 314.2150850830003,
+      "seed": 100,
+      "info": {
+        "channels": 1,
+        "image_size": [
+          28,
+          28
+        ],
+        "num_classes": 10,
+        "mean": [
+          0.2861
+        ],
+        "std": [
+          0.353
+        ],
+        "dataset": "FashionMNIST",
+        "split_seed": 42,
+        "protocol": "research"
+      },
+      "epochs": 2,
+      "features": "flattened last convolution, 2048 dimensions"
+    }
+  },
+  "run_id": "fashion_baselines_ipc10_debug_20261129T125703542793Z_random_s42",
+  "method": "random",
+  "k": 0,
+  "prep_seconds": 0,
+  "synth_seconds": 0.00506109900015872,
+  "extractor": "../extractor.pt",
+  "features": "../features.pt",
+  "split_indices": "../split.npz",
+  "herding_variant": "nearest to class mean",
+  "kcenter_first_center": "seeded random point"
+}

@@ -1,0 +1,15 @@
+{
+  "loss_before": 3304.116455078125,
+  "loss_after": 3063.0517578125,
+  "image_gradient_norm": 47.85127639770508,
+  "image_update_norm": 4.785128116607666,
+  "weights_changed_by_gm": false,
+  "finite_image_gradient": true,
+  "weights_changed_by_training": true,
+  "images_changed_by_training": false,
+  "probe_seed": 2026,
+  "real_per_class": 16,
+  "real_split": "train",
+  "lr": 0.1,
+  "initialization": "saved initial Gaussian noise"
+}

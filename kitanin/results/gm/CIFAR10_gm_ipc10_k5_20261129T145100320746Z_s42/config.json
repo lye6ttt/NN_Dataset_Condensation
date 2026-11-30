@@ -1,0 +1,60 @@
+{
+  "ipc": 10,
+  "k": 5,
+  "steps": 2,
+  "inner_epochs": 1,
+  "batch_real": 16,
+  "device": "cpu",
+  "run_id": "CIFAR10_gm_ipc10_k5_20261129T145100320746Z_s42",
+  "method": "gm",
+  "dataset": "CIFAR10",
+  "protocol": "research",
+  "info": {
+    "dataset": "CIFAR10",
+    "mean": [
+      0.491134375333786,
+      0.482112318277359,
+      0.4464474320411682
+    ],
+    "std": [
+      0.24686913192272186,
+      0.24343012273311615,
+      0.26160338521003723
+    ],
+    "channels": 3,
+    "image_size": [
+      32,
+      32
+    ],
+    "num_classes": 10,
+    "classes": [
+      "airplane",
+      "automobile",
+      "bird",
+      "cat",
+      "deer",
+      "dog",
+      "frog",
+      "horse",
+      "ship",
+      "truck"
+    ]
+  },
+  "seed_data": 42,
+  "seed_eval": [
+    100
+  ],
+  "eval_epochs": 10,
+  "split_seed": 42,
+  "train_size": 45000,
+  "val_size": 5000,
+  "normalization": "train statistics",
+  "lr_img": 0.1,
+  "momentum_img": 0.5,
+  "lr_net": 0.01,
+  "lr_eval": 0.01,
+  "momentum_eval": 0.9,
+  "weight_decay": 0.0005,
+  "batch_train": 256,
+  "augmentation": false
+}

@@ -1,0 +1,58 @@
+{
+  "dataset": "FashionMNIST",
+  "mean": [
+    0.28620901703834534
+  ],
+  "std": [
+    0.35315975546836853
+  ],
+  "channels": 1,
+  "image_size": [
+    28,
+    28
+  ],
+  "num_classes": 10,
+  "classes": [
+    "T-shirt/top",
+    "Trouser",
+    "Pullover",
+    "Dress",
+    "Coat",
+    "Sandal",
+    "Shirt",
+    "Sneaker",
+    "Bag",
+    "Ankle boot"
+  ],
+  "group_id": "FashionMNIST_baselines_train_stats_20261129T143934294494Z",
+  "protocol": "research",
+  "ipc": 10,
+  "seed_data": 42,
+  "seed_eval": [
+    100
+  ],
+  "split_seed": 42,
+  "train_size": 54000,
+  "val_size": 6000,
+  "eval_epochs": 10,
+  "full_epochs": 2,
+  "device": "cpu",
+  "normalization": "train statistics",
+  "lr": 0.01,
+  "momentum": 0.9,
+  "weight_decay": 0.0005,
+  "batch_size": 256,
+  "augmentation": false,
+  "run_id": "FashionMNIST_baselines_train_stats_20261129T143934294494Z_random_s42_architectures_20261129T143946608693Z",
+  "method": "random",
+  "k": 0,
+  "prep_seconds": 0,
+  "synth_seconds": 0.0031249460007529706,
+  "source": "kitanin/results/baselines/FashionMNIST_baselines_train_stats_20261129T143934294494Z/random_s42",
+  "models": [
+    "ConvNet",
+    "MLP",
+    "LeNet"
+  ],
+  "batch_train": 256
+}

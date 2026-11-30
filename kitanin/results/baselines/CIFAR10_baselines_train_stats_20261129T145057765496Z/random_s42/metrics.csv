@@ -1,0 +1,2 @@
+run_id,method,dataset,protocol,ipc,k,seed_data,seed_eval,model,split,accuracy,macro_f1,prep_seconds,synth_seconds,train_seconds,device
+CIFAR10_baselines_train_stats_20261129T145057765496Z_random_s42,random,CIFAR10,research,10,0,42,100,ConvNet,val,0.217,0.20637542959533564,0,0.003932321000320371,3.6153387289996317,cpu

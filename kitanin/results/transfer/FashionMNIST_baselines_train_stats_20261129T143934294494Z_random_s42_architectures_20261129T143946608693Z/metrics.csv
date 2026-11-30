@@ -1,0 +1,4 @@
+run_id,method,dataset,protocol,ipc,k,seed_data,seed_eval,model,split,accuracy,macro_f1,prep_seconds,synth_seconds,train_seconds,device
+FashionMNIST_baselines_train_stats_20261129T143934294494Z_random_s42_architectures_20261129T143946608693Z,random,FashionMNIST,research,10,0,42,100,ConvNet,val,0.686,0.6790654626346809,0,0,2.793371338000725,cpu
+FashionMNIST_baselines_train_stats_20261129T143934294494Z_random_s42_architectures_20261129T143946608693Z,random,FashionMNIST,research,10,0,42,100,MLP,val,0.3338333333333333,0.27451708854853846,0,0,0.018840442000509938,cpu
+FashionMNIST_baselines_train_stats_20261129T143934294494Z_random_s42_architectures_20261129T143946608693Z,random,FashionMNIST,research,10,0,42,100,LeNet,val,0.1,0.018220467658669907,0,0,0.07997656500083394,cpu

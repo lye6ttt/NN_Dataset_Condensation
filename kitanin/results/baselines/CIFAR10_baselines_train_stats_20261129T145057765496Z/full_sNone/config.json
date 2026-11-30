@@ -1,0 +1,55 @@
+{
+  "dataset": "CIFAR10",
+  "mean": [
+    0.491134375333786,
+    0.482112318277359,
+    0.4464474320411682
+  ],
+  "std": [
+    0.24686913192272186,
+    0.24343012273311615,
+    0.26160338521003723
+  ],
+  "channels": 3,
+  "image_size": [
+    32,
+    32
+  ],
+  "num_classes": 10,
+  "classes": [
+    "airplane",
+    "automobile",
+    "bird",
+    "cat",
+    "deer",
+    "dog",
+    "frog",
+    "horse",
+    "ship",
+    "truck"
+  ],
+  "group_id": "CIFAR10_baselines_train_stats_20261129T145057765496Z",
+  "protocol": "research",
+  "ipc": null,
+  "seed_data": null,
+  "seed_eval": [
+    100
+  ],
+  "split_seed": 42,
+  "train_size": 45000,
+  "val_size": 5000,
+  "eval_epochs": 2,
+  "full_epochs": 2,
+  "device": "cpu",
+  "normalization": "train statistics",
+  "lr": 0.01,
+  "momentum": 0.9,
+  "weight_decay": 0.0005,
+  "batch_size": 256,
+  "augmentation": false,
+  "run_id": "CIFAR10_baselines_train_stats_20261129T145057765496Z_full_sNone",
+  "method": "full",
+  "k": 0,
+  "prep_seconds": 0,
+  "synth_seconds": 0
+}

@@ -1,0 +1,56 @@
+{
+  "ipc": 10,
+  "k": 5,
+  "steps": 2,
+  "inner_epochs": 1,
+  "batch_real": 16,
+  "device": "cpu",
+  "run_id": "FashionMNIST_gm_ipc10_k5_20261129T141245083317Z_s42",
+  "method": "gm",
+  "dataset": "FashionMNIST",
+  "protocol": "research",
+  "info": {
+    "dataset": "FashionMNIST",
+    "mean": [
+      0.28620901703834534
+    ],
+    "std": [
+      0.35315975546836853
+    ],
+    "channels": 1,
+    "image_size": [
+      28,
+      28
+    ],
+    "num_classes": 10,
+    "classes": [
+      "T-shirt/top",
+      "Trouser",
+      "Pullover",
+      "Dress",
+      "Coat",
+      "Sandal",
+      "Shirt",
+      "Sneaker",
+      "Bag",
+      "Ankle boot"
+    ]
+  },
+  "seed_data": 42,
+  "seed_eval": [
+    100
+  ],
+  "eval_epochs": 10,
+  "split_seed": 42,
+  "train_size": 54000,
+  "val_size": 6000,
+  "normalization": "train statistics",
+  "lr_img": 0.1,
+  "momentum_img": 0.5,
+  "lr_net": 0.01,
+  "lr_eval": 0.01,
+  "momentum_eval": 0.9,
+  "weight_decay": 0.0005,
+  "batch_train": 256,
+  "augmentation": false
+}
