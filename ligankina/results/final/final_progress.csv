@@ -1,0 +1,10 @@
+method,seed_data,lr_img,alpha,beta,mode,level,source,run_dir,synthesis,synth_seconds,synthesis_gpu,eval_completed
+original,42,0.1,0.0,0.0,logarithmic,channel,screening,runs/original/seed_42,completed,11.640993984000033,Tesla T4,3
+original_lr_combined1,42,1.1802771927857527,0.0,0.0,logarithmic,channel,lr_control,runs/original_lr_combined1/seed_42,completed,8.997266973000023,Tesla T4,3
+combined1_fast,42,0.1,3317.7262755305305,30.39220326203686,absolute,channel,fast_validation,runs/combined1_fast/seed_42,completed,10.813861738000014,Tesla T4,3
+original,43,0.1,0.0,0.0,logarithmic,channel,new,runs/original/seed_43,completed,9.519981324000128,Tesla T4,3
+original_lr_combined1,43,1.1802771927857527,0.0,0.0,logarithmic,channel,new,runs/original_lr_combined1/seed_43,completed,9.376221379000071,Tesla T4,3
+combined1_fast,43,0.1,3317.7262755305305,30.39220326203686,absolute,channel,new,runs/combined1_fast/seed_43,completed,10.87051477099999,Tesla T4,3
+original,44,0.1,0.0,0.0,logarithmic,channel,new,runs/original/seed_44,completed,9.629875547999973,Tesla T4,3
+original_lr_combined1,44,1.1802771927857527,0.0,0.0,logarithmic,channel,new,runs/original_lr_combined1/seed_44,completed,9.817780755000058,Tesla T4,3
+combined1_fast,44,0.1,3317.7262755305305,30.39220326203686,absolute,channel,new,runs/combined1_fast/seed_44,completed,10.81112083700009,Tesla T4,3

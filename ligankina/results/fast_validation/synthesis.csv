@@ -1,0 +1,5 @@
+variant,method,fast,synth_seconds,finite,run_dir
+mixed_direct,mixed,False,14.988910203000046,True,runs/mixed_direct
+mixed_fast,mixed,True,9.990841944000067,True,runs/mixed_fast
+combined1_direct,combined1,False,15.477630847,True,runs/combined1_direct
+combined1_fast,combined1,True,10.813861738000014,True,runs/combined1_fast

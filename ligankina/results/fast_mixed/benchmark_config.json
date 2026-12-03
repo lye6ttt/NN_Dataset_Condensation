@@ -1,0 +1,22 @@
+{
+  "device": "cuda",
+  "gpu": "Tesla T4",
+  "torch": "2.14.1+cu130",
+  "cuda": "13.0",
+  "dtype": "torch.float32",
+  "ipc": 10,
+  "batch_real": 64,
+  "warmups": 3,
+  "repeats": 10,
+  "split_seed": 42,
+  "model_seed": 1000,
+  "batch_seed": 2000,
+  "synthesis_seed": 42,
+  "cudnn_deterministic": true,
+  "cudnn_benchmark": false,
+  "alpha": 3317.7262755305305,
+  "beta": 30.39220326203686,
+  "mode": "absolute",
+  "level": "channel",
+  "eps": 1e-06
+}

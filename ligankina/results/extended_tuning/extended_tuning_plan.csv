@@ -1,0 +1,7 @@
+variant,method,mode,level,r,alpha,beta,source
+norm_absolute_channel_r4,norm,absolute,channel,4,1658.8631377652653,0.0,extended_tuning
+norm_absolute_channel_r8,norm,absolute,channel,8,3317.7262755305305,0.0,extended_tuning
+norm_logarithmic_channel_r4,norm,logarithmic,channel,4,1612.9671601236491,0.0,extended_tuning
+norm_logarithmic_channel_r8,norm,logarithmic,channel,8,3225.9343202472983,0.0,extended_tuning
+mixed_r4,mixed,logarithmic,channel,4,0.0,15.19610163101843,extended_tuning
+mixed_r8,mixed,logarithmic,channel,8,0.0,30.39220326203686,extended_tuning

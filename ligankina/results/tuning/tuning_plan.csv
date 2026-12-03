@@ -1,0 +1,14 @@
+variant,method,mode,level,r,alpha,beta,source,screening_variant
+original,original,logarithmic,channel,0.0,0.0,0.0,screening,original
+norm_absolute_channel_r0.1,norm,absolute,channel,0.1,41.47157844413164,0.0,tuning,
+norm_absolute_channel_r0.5,norm,absolute,channel,0.5,207.35789222065816,0.0,screening,norm_absolute_channel
+norm_absolute_channel_r1,norm,absolute,channel,1.0,414.7157844413163,0.0,tuning,
+norm_absolute_channel_r2,norm,absolute,channel,2.0,829.4315688826326,0.0,tuning,
+norm_logarithmic_channel_r0.1,norm,logarithmic,channel,0.1,40.32417900309123,0.0,tuning,
+norm_logarithmic_channel_r0.5,norm,logarithmic,channel,0.5,201.62089501545614,0.0,screening,norm_logarithmic_channel
+norm_logarithmic_channel_r1,norm,logarithmic,channel,1.0,403.2417900309123,0.0,tuning,
+norm_logarithmic_channel_r2,norm,logarithmic,channel,2.0,806.4835800618246,0.0,tuning,
+mixed_r0.1,mixed,logarithmic,channel,0.1,0.0,0.37990254077546076,tuning,
+mixed_r0.5,mixed,logarithmic,channel,0.5,0.0,1.8995127038773036,screening,mixed
+mixed_r1,mixed,logarithmic,channel,1.0,0.0,3.7990254077546073,tuning,
+mixed_r2,mixed,logarithmic,channel,2.0,0.0,7.598050815509215,tuning,

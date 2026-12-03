@@ -1,0 +1,81 @@
+{
+  "dataset": "FashionMNIST",
+  "model": "ConvNet",
+  "device": "cuda",
+  "gpu": "Tesla T4",
+  "torch": "2.14.1+cu130",
+  "cuda": "13.0",
+  "split_seed": 42,
+  "model_seed": 1000,
+  "batch_seed": 2000,
+  "synthesis_seed": 42,
+  "normalization": {
+    "mean": [
+      0.28620901703834534
+    ],
+    "std": [
+      0.35315975546836853
+    ]
+  },
+  "alpha": 3317.7262755305305,
+  "beta": 30.39220326203686,
+  "mode": "absolute",
+  "level": "channel",
+  "eps": 1e-06,
+  "deterministic": true,
+  "benchmark": false,
+  "cudnn_allow_tf32": true,
+  "matmul_allow_tf32": false,
+  "cases": [
+    [
+      "float32_cudnn",
+      "torch.float32",
+      true,
+      64,
+      10
+    ],
+    [
+      "float32_no_cudnn",
+      "torch.float32",
+      false,
+      64,
+      10
+    ],
+    [
+      "float64_cudnn",
+      "torch.float64",
+      true,
+      64,
+      10
+    ],
+    [
+      "float32_small",
+      "torch.float32",
+      true,
+      16,
+      2
+    ],
+    [
+      "float64_small",
+      "torch.float64",
+      true,
+      16,
+      2
+    ]
+  ],
+  "fallback_policy": "Use the same backend for both small batches. Disable cuDNN on unsupported kernels.",
+  "tolerances": {
+    "parameter": {
+      "atol": 2e-06,
+      "rtol": 2e-05
+    },
+    "loss": {
+      "atol": 0.0001,
+      "rtol": 2e-05
+    },
+    "image_gradient": {
+      "atol": 0.0002,
+      "rtol": 0.0002
+    }
+  }
+}

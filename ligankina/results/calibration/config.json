@@ -1,0 +1,60 @@
+{
+  "dataset": "FashionMNIST",
+  "ipc": 10,
+  "batch_real": 64,
+  "batch_syn_per_class": 10,
+  "num_classes": 10,
+  "train_size": 54000,
+  "split": "train",
+  "split_seed": 42,
+  "data_dir": "/tmp/condensation-fashion.T0WWcpRN",
+  "synthesis_seeds": [
+    42,
+    43,
+    44
+  ],
+  "model_seeds": [
+    1000,
+    1001,
+    1002
+  ],
+  "batch_seeds": [
+    2000,
+    2001,
+    2002
+  ],
+  "normalization": {
+    "source": "train",
+    "mean": [
+      0.28620901703834534
+    ],
+    "std": [
+      0.35315975546836853
+    ]
+  },
+  "initialization": "Gaussian",
+  "model": "ConvNet",
+  "device": "cpu",
+  "dtype": "torch.float32",
+  "eps": 1e-06,
+  "r_values": [
+    0.1,
+    0.5,
+    1.0,
+    2.0
+  ],
+  "modes": [
+    "absolute",
+    "relative",
+    "logarithmic"
+  ],
+  "levels": [
+    "layer",
+    "channel"
+  ],
+  "calibration_cases": 3,
+  "torch": "2.14.1+cu130",
+  "torch_threads": 4,
+  "cudnn_deterministic": false,
+  "cudnn_benchmark": false
+}

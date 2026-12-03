@@ -1,0 +1,5 @@
+variant,method,fast,synth_seconds,finite,run_dir,accuracy,macro_f1,train_seconds,status,split,eval_seed,eval_epochs,gpu
+mixed_direct,mixed,False,14.988910203000046,True,runs/mixed_direct,0.7078333333333333,0.6947150524486484,1.3512024749999227,completed,val,100,100,Tesla T4
+mixed_fast,mixed,True,9.990841944000067,True,runs/mixed_fast,0.7053333333333334,0.6919094577110443,1.3551026710000542,completed,val,100,100,Tesla T4
+combined1_direct,combined1,False,15.477630847,True,runs/combined1_direct,0.7248333333333333,0.7142845868687753,1.3512299440000106,completed,val,100,100,Tesla T4
+combined1_fast,combined1,True,10.813861738000014,True,runs/combined1_fast,0.726,0.7156736268947033,1.3538525249999793,completed,val,100,100,Tesla T4

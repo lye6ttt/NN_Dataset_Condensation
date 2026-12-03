@@ -1,0 +1,8 @@
+variant,method,mode,level,alpha,beta,source,lr_img,target
+original,original,logarithmic,channel,0.0,0.0,screening,0.1,original
+original_lr_norm,original,logarithmic,channel,0.0,0.0,lr_control,0.8133671952926096,norm
+original_lr_mixed,original,logarithmic,channel,0.0,0.0,lr_control,0.8421744522758976,mixed
+original_lr_combined1,original,logarithmic,channel,0.0,0.0,lr_control,1.1802771927857527,combined1
+norm,norm,absolute,channel,3317.7262755305305,0.0,extended_tuning,0.1,norm
+mixed,mixed,logarithmic,channel,0.0,30.39220326203686,extended_tuning,0.1,mixed
+combined1,combined1,absolute,channel,3317.7262755305305,30.39220326203686,combined,0.1,combined1

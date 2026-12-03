@@ -1,0 +1,2 @@
+run_id,method,dataset,protocol,ipc,k,seed_data,seed_eval,model,split,accuracy,macro_f1,prep_seconds,synth_seconds,train_seconds,eval_seconds,device
+FashionMNIST_norm_ipc10_k20_20261202T081115094657Z_s42,norm,FashionMNIST,research,10,20,42,100,ConvNet,val,0.686,0.6717625181209215,0,10.291503522999847,1.3472259770001074,0.37722559299982095,cuda

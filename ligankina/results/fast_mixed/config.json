@@ -1,0 +1,136 @@
+{
+  "device": "cpu",
+  "torch": "2.14.1+cu130",
+  "cuda_build": "13.0",
+  "dtype": "torch.float32",
+  "threads": 4,
+  "dataset_cache": "/tmp/condensation-fashion.T0WWcpRN",
+  "split_seed": 42,
+  "model_seed": 1000,
+  "image_seed": 42,
+  "batch_seed": 2000,
+  "small_synthesis_batch_seed": 2001,
+  "alpha": 3317.7262755305305,
+  "beta": 30.39220326203686,
+  "mode": "absolute",
+  "level": "channel",
+  "eps": 1e-06,
+  "mlp": {
+    "balanced": {
+      "real": [
+        5,
+        5,
+        5
+      ],
+      "synthetic": [
+        2,
+        2,
+        2
+      ]
+    },
+    "unbalanced": {
+      "real": [
+        3,
+        5,
+        7
+      ],
+      "synthetic": [
+        1,
+        2,
+        4
+      ]
+    }
+  },
+  "convnet": {
+    "balanced": {
+      "real": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "synthetic": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    "unbalanced": {
+      "real": [
+        3,
+        4,
+        5,
+        3,
+        4,
+        5,
+        3,
+        4,
+        5,
+        3
+      ],
+      "synthetic": [
+        1,
+        2,
+        3,
+        1,
+        2,
+        3,
+        1,
+        2,
+        3,
+        1
+      ]
+    }
+  },
+  "short_synthesis": {
+    "ipc": 1,
+    "k": 2,
+    "batch_real": 16,
+    "batch_train": 256,
+    "device": "cpu",
+    "lr_img": 0.1,
+    "lr_net": 0.01
+  },
+  "short_synthesis_model": "ConvNet",
+  "seed": 42,
+  "momentum": 0.5,
+  "tolerances": {
+    "parameters": {
+      "atol": 2e-06,
+      "rtol": 2e-05
+    },
+    "loss": {
+      "atol": 0.0001,
+      "rtol": 2e-05
+    },
+    "image_gradient": {
+      "atol": 0.0002,
+      "rtol": 0.0002
+    },
+    "optimizer_step": {
+      "atol": 2e-05,
+      "rtol": 2e-05
+    },
+    "history": {
+      "atol": 0.002,
+      "rtol": 0.0002
+    },
+    "final_images": {
+      "atol": 0.001,
+      "rtol": 0.0002
+    }
+  }
+}

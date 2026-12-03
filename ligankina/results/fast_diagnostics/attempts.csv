@@ -1,0 +1,4 @@
+case,dtype,cudnn,batch_real,ipc,status,error
+float32_cudnn,torch.float32,True,64,10,completed,
+float32_no_cudnn,torch.float32,False,64,10,completed,
+float64_cudnn,torch.float64,True,64,10,completed,

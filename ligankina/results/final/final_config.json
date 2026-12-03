@@ -1,0 +1,78 @@
+{
+  "dataset": "FashionMNIST",
+  "ipc": 10,
+  "k": 20,
+  "steps": 2,
+  "inner_epochs": 5,
+  "batch_real": 64,
+  "batch_train": 256,
+  "lr_net": 0.01,
+  "split_seed": 42,
+  "eps": 1e-06,
+  "methods": {
+    "original": {
+      "lr_img": 0.1,
+      "alpha": 0.0,
+      "beta": 0.0,
+      "mode": "logarithmic",
+      "level": "channel"
+    },
+    "original_lr_combined1": {
+      "lr_img": 1.1802771927857527,
+      "alpha": 0.0,
+      "beta": 0.0,
+      "mode": "logarithmic",
+      "level": "channel"
+    },
+    "combined1_fast": {
+      "lr_img": 0.1,
+      "alpha": 3317.7262755305305,
+      "beta": 30.39220326203686,
+      "mode": "absolute",
+      "level": "channel"
+    }
+  },
+  "synthesis_seeds": [
+    42,
+    43,
+    44
+  ],
+  "evaluation_seeds": [
+    100,
+    101,
+    102
+  ],
+  "evaluation_epochs": 100,
+  "splits": [
+    "val",
+    "test"
+  ],
+  "model": "ConvNet",
+  "initialization": "Gaussian",
+  "dtype": "torch.float32",
+  "cudnn_enabled": true,
+  "cudnn_deterministic": true,
+  "cudnn_benchmark": false,
+  "device_type": "cuda",
+  "data_dir": "/content/data",
+  "normalization": {
+    "mean": [
+      0.28620901703834534
+    ],
+    "std": [
+      0.35315975546836853
+    ]
+  },
+  "classes": [
+    "T-shirt/top",
+    "Trouser",
+    "Pullover",
+    "Dress",
+    "Coat",
+    "Sandal",
+    "Shirt",
+    "Sneaker",
+    "Bag",
+    "Ankle boot"
+  ]
+}

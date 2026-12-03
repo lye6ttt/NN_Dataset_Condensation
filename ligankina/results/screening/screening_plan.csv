@@ -1,0 +1,9 @@
+variant,method,mode,level,r,alpha,beta
+original,original,logarithmic,channel,0.0,0.0,0.0
+norm_absolute_layer,norm,absolute,layer,0.5,7.694649002514903,0.0
+norm_absolute_channel,norm,absolute,channel,0.5,207.35789222065816,0.0
+norm_relative_layer,norm,relative,layer,0.5,766.4273653628505,0.0
+norm_relative_channel,norm,relative,channel,0.5,100.65808705612352,0.0
+norm_logarithmic_layer,norm,logarithmic,layer,0.5,169.566610524447,0.0
+norm_logarithmic_channel,norm,logarithmic,channel,0.5,201.62089501545614,0.0
+mixed,mixed,logarithmic,channel,0.5,0.0,1.8995127038773036

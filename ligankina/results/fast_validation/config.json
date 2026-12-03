@@ -1,0 +1,80 @@
+{
+  "ipc": 10,
+  "k": 20,
+  "steps": 2,
+  "inner_epochs": 5,
+  "batch_real": 64,
+  "batch_train": 256,
+  "lr_img": 0.1,
+  "lr_net": 0.01,
+  "device": "cuda",
+  "dataset": "FashionMNIST",
+  "model": "ConvNet",
+  "dtype": "torch.float32",
+  "gpu": "Tesla T4",
+  "torch": "2.14.1+cu130",
+  "cuda": "13.0",
+  "cudnn_deterministic": true,
+  "cudnn_benchmark": false,
+  "split_seed": 42,
+  "model_seed": 1000,
+  "batch_seed": 2000,
+  "synthesis_seed": 42,
+  "eval_seed": 100,
+  "eval_epochs": 100,
+  "eval_batch_size": 256,
+  "eval_split": "val",
+  "initialization": "Gaussian",
+  "normalization": {
+    "mean": [
+      0.28620901703834534
+    ],
+    "std": [
+      0.35315975546836853
+    ]
+  },
+  "checkpoint": false,
+  "data_dir": "/content/data",
+  "momentum_img": 0.5,
+  "train_size": 54000,
+  "val_size": 6000,
+  "classes": [
+    "T-shirt/top",
+    "Trouser",
+    "Pullover",
+    "Dress",
+    "Coat",
+    "Sandal",
+    "Shirt",
+    "Sneaker",
+    "Bag",
+    "Ankle boot"
+  ],
+  "alpha": 3317.7262755305305,
+  "beta": 30.39220326203686,
+  "mode": "absolute",
+  "level": "channel",
+  "eps": 1e-06,
+  "tolerances": {
+    "loss": {
+      "atol": 0.0001,
+      "rtol": 2e-05
+    },
+    "image_gradient": {
+      "atol": 0.0002,
+      "rtol": 0.0002
+    },
+    "optimizer_step": {
+      "atol": 2e-05,
+      "rtol": 2e-05
+    },
+    "history": {
+      "atol": 0.002,
+      "rtol": 0.0002
+    },
+    "final_images": {
+      "atol": 0.001,
+      "rtol": 0.0002
+    }
+  }
+}
