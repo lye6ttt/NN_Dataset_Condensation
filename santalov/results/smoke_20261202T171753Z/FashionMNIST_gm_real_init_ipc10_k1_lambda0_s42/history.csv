@@ -1,0 +1,2 @@
+iteration,step,gm_loss,diversity_loss,mixed_loss,total_loss,seconds
+0,0,771.0011596679688,0.0,0.0,771.0011596679688,0.588406372999998
