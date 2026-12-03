@@ -1,0 +1,17 @@
+{
+  "ipc": 10,
+  "k": 1,
+  "steps": 1,
+  "inner_epochs": 1,
+  "batch_real": 4,
+  "eval_epochs": 2,
+  "seeds": [
+    42
+  ],
+  "eval_seeds": [
+    100
+  ],
+  "device": "cpu",
+  "mode": "smoke",
+  "note": "A train subset only; not research validation; extractor trained on original train including holdout"
+}

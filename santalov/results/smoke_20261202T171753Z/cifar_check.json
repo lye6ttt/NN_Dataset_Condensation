@@ -1,0 +1,21 @@
+{
+  "shape": [
+    100,
+    3,
+    32,
+    32
+  ],
+  "finite": true,
+  "images_changed": true,
+  "history": [
+    {
+      "iteration": 0,
+      "step": 0,
+      "gm_loss": 1217.842041015625,
+      "diversity_loss": 1364.8216552734375,
+      "mixed_loss": 0.0,
+      "total_loss": 1354.32421875,
+      "seconds": 0.7272275019999483
+    }
+  ]
+}

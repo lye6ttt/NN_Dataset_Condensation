@@ -1,0 +1,2 @@
+run_id,method,dataset,protocol,ipc,k,seed_data,seed_eval,model,split,accuracy,macro_f1,prep_seconds,synth_seconds,train_seconds,device
+smoke_20261202T171753Z_FashionMNIST_gm_real_init_ipc10_k1_lambda0_s42,gm_real_init,FashionMNIST,smoke_train_subset,10,1,42,100,ConvNet,smoke_holdout,0.39,0.2933559958559958,0.0002546530000131497,0.588406372999998,0.45033249499999783,cpu

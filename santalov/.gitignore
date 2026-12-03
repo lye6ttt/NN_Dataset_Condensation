@@ -1,0 +1,3 @@
+cache/
+results/**/checkpoint.pt
+results/**/checkpoint.tmp
